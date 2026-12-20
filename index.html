@@ -154,7 +154,7 @@ header .btn{background:#fff;color:var(--blue);min-height:44px;padding:0 16px}
 </section>
 
 <style>
-.pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+.pk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;align-items:stretch}
 .p{border:1px solid var(--line);border-radius:20px;padding:28px 24px;display:flex;flex-direction:column;background:var(--bg)}
 .p.top{background:var(--blue);color:#fff;border-color:var(--blue);position:relative}
 .p.top .badge{position:absolute;top:-13px;left:24px;background:var(--acc);color:#fff;font-size:13px;font-weight:600;padding:4px 12px;border-radius:20px}
@@ -168,14 +168,14 @@ header .btn{background:#fff;color:var(--blue);min-height:44px;padding:0 16px}
 .p .btn{background:var(--ink);color:var(--bg)}
 .p.top .btn{background:#fff;color:var(--blue)}
 .note{font-size:13px;color:var(--mute);margin-top:18px}
-@media(max-width:900px){.pk{grid-template-columns:1fr;max-width:480px}}
+@media(max-width:1100px){.pk{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){.pk{grid-template-columns:1fr}}
 </style>
 <section class="band" id="paketler">
  <div class="wrap">
   <h2>Paketler</h2>
-  <p class="lead">Tek seferlik kurulum, ardından düşük bir aylık bakım ücreti. Gizli maliyet yok.</p>
+  <p class="lead">Tek seferlik site kurulumu ya da aylık sosyal medya ve reklam yönetimi. Gizli maliyet yok.</p>
   <div class="pk" id="pk"></div>
-  <p class="note">Fiyatlar önerilen başlangıç fiyatlarıdır, KDV hariçtir; işletmeye göre değişebilir.</p>
+  <p class="note">Reklam bütçesi (Meta'ya ödenen tutar) paket fiyatına dahil değildir.</p>
  </div>
 </section>
 
@@ -188,8 +188,8 @@ header .btn{background:#fff;color:var(--blue);min-height:44px;padding:0 16px}
 </style>
 <section class="band ads">
  <div class="wrap">
-  <div><h2>Sitenize müşteri de getirelim</h2><p>Instagram ve Facebook reklamlarınızı Meta Reklam Yöneticisi üzerinden yönetiyoruz. Site + reklam birlikte alındığında kurulumda indirim uygulanır.</p></div>
-  <a class="btn" href="#iletisim">Reklam paketini sor</a>
+  <div><h2>Sitenize müşteri de getirelim</h2><p>Sosyal medya hesaplarınızı yönetiyor, işletmenizde video ve fotoğraf çekimi yapıyor, Instagram ve Facebook reklamlarınızı Meta Reklam Yöneticisi üzerinden yönetiyoruz.</p></div>
+  <a class="btn" href="#paketler">Sosyal medya paketini gör</a>
  </div>
 </section>
 
@@ -283,18 +283,19 @@ $("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(b
 demo();
 
 const P=[
- {n:"Başlangıç",d:"Tek sayfalık tanıtım sitesi",p:"₺6.000",m:"kurulum + ₺500 / ay bakım",l:["Tek sayfa mobil uyumlu site","Menü veya fiyat listesi","WhatsApp ve arama butonu","Google Haritalar konumu","Alan adı ve barındırma"]},
- {n:"Profesyonel",d:"Sipariş ve randevu alan site",p:"₺12.000",m:"kurulum + ₺900 / ay bakım",t:1,l:["Başlangıç paketindeki her şey","5 sayfaya kadar","WhatsApp sipariş veya randevu formu","QR kodlu dijital menü","Ayda 2 içerik güncellemesi","Google İşletme Profili kurulumu"]},
- {n:"Site + Reklam",d:"Site ve müşteri getiren reklam",p:"₺15.000",m:"kurulum + ₺4.500 / ay yönetim",l:["Profesyonel paketteki her şey","Meta reklam yönetimi","Reklama özel açılış sayfası","Aylık reklam raporu","Reklam bütçesi ayrıca ödenir"]}
+ {n:"Başlangıç",d:"Tek sayfalık tanıtım sitesi",p:"₺15.000",m:"tek seferlik kurulum",l:["Tek sayfa mobil uyumlu site","Menü veya fiyat listesi","WhatsApp ve arama butonu","Google Haritalar konumu","Alan adı ve barındırma"]},
+ {n:"Profesyonel",d:"Sipariş ve randevu alan site",p:"₺30.000",m:"tek seferlik kurulum",t:1,l:["Başlangıç paketindeki her şey","5 sayfaya kadar","WhatsApp sipariş veya randevu formu","QR kodlu dijital menü","Ayda 2 içerik güncellemesi","Google İşletme Profili kurulumu"]},
+ {n:"Site + Reklam",d:"Site ve müşteri getiren reklam",p:"₺30.000",m:"kurulum + ₺15.000 / ay reklam yönetimi",l:["Profesyonel paketteki her şey","Meta reklam yönetimi","Reklama özel açılış sayfası","Aylık reklam raporu"]},
+ {n:"Sosyal Medya + Çekim + Reklam",d:"Hesaplarınızı baştan sona yönetiyoruz",p:"₺40.000",m:"aylık",l:["Instagram ve Facebook hesap yönetimi","İşletmenizde video ve fotoğraf çekimi","Reels ve gönderi kurgusu","Aylık içerik planı","Meta reklam yönetimi","Aylık rapor"]}
 ];
 $("pk").innerHTML=P.map(x=>`<div class="p${x.t?" top":""}">${x.t?'<span class="badge">En çok tercih edilen</span>':""}<h3>${x.n}</h3><div class="ds">${x.d}</div><div class="price">${x.p}</div><div class="per">${x.m}</div><ul>${x.l.map(i=>`<li>${i}</li>`).join("")}</ul><a class="btn" href="#iletisim" data-p="${x.n}">Bu paketi seç</a></div>`).join("");
 $("pak").innerHTML=P.map(x=>`<option>${x.n}</option>`).join("")+"<option>Henüz karar vermedim</option>";
 $("pk").addEventListener("click",e=>{const a=e.target.closest("[data-p]");if(a)$("pak").value=a.dataset.p});
 
 const F=[
- ["Alan adı ve barındırma kime ait olur?","Alan adı işletmeniz adına alınır. Bakım ücreti barındırma, güvenlik sertifikası ve güncellemeleri kapsar."],
+ ["Alan adı ve barındırma kime ait olur?","Alan adı işletmeniz adına alınır ve size aittir."],
  ["Fiyatları ve menüyü kendim değiştirebilir miyim?","Değişiklikleri WhatsApp'tan yazmanız yeterli; paketinize dahil güncellemeleri biz yaparız. İsterseniz kendi düzenleyebileceğiniz bir panel de ekleyebiliriz."],
- ["Bakım ücretini ödemeyi bırakırsam ne olur?","Siteniz barındırmadan kaldırılır. Alan adınız sizde kalır; dosyaları teslim edebiliriz."],
+ ["Sosyal medya paketinde neler var?","Hesaplarınızın yönetimi, işletmenizde video ve fotoğraf çekimi, içerik planı ve Meta reklam yönetimi tek aylık ücrette. Reklam bütçesi ayrıca ödenir."],
  ["Siparişler nasıl geliyor?","Müşteri sitede ürünleri seçer, sipariş WhatsApp'ınıza hazır mesaj olarak düşer. Ek uygulama gerekmez."],
  ["Ne kadar sürede hazır olur?","İçerikleriniz geldikten sonra genelde 5–7 iş günü."]
 ];
